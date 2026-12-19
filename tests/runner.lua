@@ -63,6 +63,8 @@ local specs = {
     "tests.schemas.object_spec",
     "tests.schemas.union_spec",
     "tests.actions.actions_spec",
+    "tests.actions.multiple_of_decimal_spec",
+    "tests.schemas.picklist_labels_spec",
     "tests.methods.methods_spec",
     "tests.methods.alias_spec",
     "tests.methods.assume_spec",
