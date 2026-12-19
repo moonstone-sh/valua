@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.6
 
 - `v.picklist(options, { labels = { [option] = "Label" }, message = ... })`:
   human-facing option labels. Validation is unchanged (a label is not a
