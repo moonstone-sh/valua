@@ -35,6 +35,7 @@ local reflect = {}
 ---@field type? string
 ---@field value? any
 ---@field options? (string|number)[]
+---@field labels? table<string|number, string> picklist option labels (human-facing names)
 ---@field entries? table<string, valua.ObjectEntryDescriptor>
 ---@field entry_order? string[]
 ---@field strict? boolean
@@ -193,6 +194,14 @@ local function build_node(schema, state)
             opts[i] = opt
         end
         node.options = opts
+        if actual_schema.labels then
+            local labels = {}
+            for _, opt in ipairs(opts) do
+                local label = actual_schema.labels[opt]
+                if type(label) == "string" then labels[opt] = label end
+            end
+            node.labels = labels
+        end
 
     elseif schema_type == "object" or schema_type == "loose_object" or schema_type == "strict_object" then
         node.kind = "object"

@@ -72,6 +72,11 @@ function convert_node_body(node, graph, defs, ref_counts, active_converting, opt
         local enum_list = {}
         for i, opt in ipairs(node.options or {}) do enum_list[i] = opt end
         out["enum"] = enum_list
+        if node.labels and next(node.labels) ~= nil then
+            local names = {}
+            for i, opt in ipairs(node.options or {}) do names[i] = node.labels[opt] or tostring(opt) end
+            out["x-labels"] = names
+        end
     elseif kind == "object" then
         out.type = "object"
         local properties = {}

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.6
+
+- `v.picklist(options, { labels = { [option] = "Label" }, message = ... })`:
+  human-facing option labels. Validation is unchanged (a label is not a
+  value); `v.inspect` exposes `node.labels` and JSON Schema export adds
+  `x-labels` in option order. A string second argument is still the custom
+  message.
+- `v.multiple_of` accepts decimal factors: `0.3` is now a multiple of `0.1`
+  (the check allows 1e-9 steps of floating-point error, or a few ulps for very
+  large quotients). Exact integer behaviour is unchanged.
+
 ## 0.2.7
 
 - Route the `valua init` CLI through Clingy v0.2 while preserving help and usage behavior.
