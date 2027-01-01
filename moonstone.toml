@@ -2,7 +2,7 @@ manifest_version = 2
 
 [package]
 name = "valua"
-version = "0.3.6"
+version = "0.3.7"
 kind = "bin"
 description = "Deterministic schema declaration, runtime validation, and static type inference for Lua"
 
@@ -11,10 +11,6 @@ description = "Deterministic schema declaration, runtime validation, and static 
 name = "lua"
 version = "5.4"
 abi = "5.4"
-
-[scripts]
-test = "lua tests/runner.lua"
-package = "moon exec -- ballad play partiture.lua"
 
 [[dependencies]]
 name = "moonstone/ballad"

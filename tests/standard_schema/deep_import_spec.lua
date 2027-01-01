@@ -23,7 +23,7 @@ local function resolve_test_lua()
     end
 
     if arg and type(arg[-1]) == "string" and arg[-1] ~= "" then
-        return arg[-1]
+        return arg[-1] == "--" and arg[-2] or arg[-1]
     end
 
     return "lua"

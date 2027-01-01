@@ -76,7 +76,7 @@ Valua includes a language server plugin for [LuaLS](https://github.com/LuaLS/lua
 After installing Valua, let its CLI update the project configuration:
 
 ```sh
-moon exec valua -- init --config ./.luarc.json --yes
+moon exec -- valua init --config ./.luarc.json --yes
 ```
 
 The command reads the active Moonstone runtime, preserves JSONC comments and existing plugins, migrates a legacy string plugin setting to an array when needed, and is idempotent. Omit `--config` to use the project-root `.luarc.json`; use it when the configuration lives elsewhere.
@@ -216,7 +216,7 @@ Put the declaration in an explicit `contracts.lua` module and invoke it from a
 Bun/Vite prebuild step:
 
 ```sh
-moon exec valua -- contract build \
+moon exec -- valua contract build \
   --input contracts.lua \
   --typescript js/src/generated/contracts.d.ts \
   --json-schema .contracts/contracts.json
@@ -343,10 +343,18 @@ local trusted_user = v.assume(UserSchema, cache:get("user"))
 
 Run tests:
 ```bash
-moon exec lua tests/runner.lua
+moon exec -- lua tests/runner.lua
 ```
 
 Run benchmarks:
 ```bash
-moon exec lua benchmarks/bench.lua
+moon exec -- lua benchmarks/bench.lua
+```
+
+## Working from source with Moonstone Next
+
+```sh
+moon sync
+moon run tests/runner.lua
+moon exec -- ballad play partiture.lua
 ```

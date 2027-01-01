@@ -17,7 +17,7 @@ Add Valua to your Moonstone project:
 
 ```sh
 moon add moonstone/valua
-moon exec valua -- init --config ./.luarc.json --yes
+moon exec -- valua init --config ./.luarc.json --yes
 ```
 
 ### Define a Schema and Validate
@@ -69,7 +69,7 @@ Valua includes a first-class language server plugin for [LuaLS](https://github.c
 After installing Valua, let its CLI update the project configuration:
 
 ```sh
-moon exec valua -- init --config ./.luarc.json --yes
+moon exec -- valua init --config ./.luarc.json --yes
 ```
 
 It reads the active Moonstone runtime, preserves JSONC comments and existing plugins, migrates a legacy string plugin setting to an array when needed, and is idempotent. Omit `--config` to use the project-root `.luarc.json`.
